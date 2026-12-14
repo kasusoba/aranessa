@@ -1,7 +1,6 @@
 // Client-side live pollers for the room. The site is static (built once), so
 // "now playing" (Last.fm) and "now watching" (Trakt) come alive in the browser
 // by polling and normalizing into small shapes the room wires into its doors.
-const LFM_KEY = import.meta.env.PUBLIC_LASTFM_API_KEY;
 const LFM_USER = import.meta.env.PUBLIC_LASTFM_USERNAME;
 const TRAKT_KEY = import.meta.env.PUBLIC_TRAKT_CLIENT_ID;
 const TRAKT_USER = import.meta.env.PUBLIC_TRAKT_USERNAME;
@@ -14,7 +13,7 @@ function pickImg(images: any, order = ["extralarge", "large", "medium"]): string
 	for (const s of order) {
 		// biome-ignore lint/suspicious/noExplicitAny: loosely-typed entry
 		const u = images?.find((i: any) => i.size === s)?.["#text"];
-		if (u && !u.includes(STAR)) return u;
+		if (u && !u.includes(STAR)) return u.replace(/^http:/, "https:"); // Sonosphere hands out http URLs
 	}
 	return "";
 }
@@ -31,10 +30,10 @@ export interface LiveTrack {
 
 // Recent Last.fm tracks; index 0 carries @attr.nowplaying when something's on.
 export async function fetchTracks(limit = 20): Promise<LiveTrack[] | null> {
-	if (!LFM_KEY || !LFM_USER) return null;
+	if (!LFM_USER) return null;
 	try {
 		const res = await fetch(
-			`https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=${LFM_USER}&api_key=${LFM_KEY}&format=json&limit=${limit}`,
+			`https://sonosphere.fm/2.0/?method=user.getrecenttracks&user=${LFM_USER}&format=json&limit=${limit}`,
 		);
 		if (!res.ok) return null;
 		const data = await res.json();

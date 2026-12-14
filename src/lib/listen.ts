@@ -27,7 +27,7 @@ type Img = Array<{ "#text": string; size: string }>;
 const pick = (arr: Img | undefined, order = ["extralarge", "large", "medium"]) => {
 	for (const s of order) {
 		const u = arr?.find((i) => i.size === s)?.["#text"];
-		if (u && !u.includes(STAR)) return u;
+		if (u && !u.includes(STAR)) return u.replace(/^http:/, "https:"); // Sonosphere hands out http URLs
 	}
 	return "";
 };

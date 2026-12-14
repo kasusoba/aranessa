@@ -1,4 +1,5 @@
-export const LASTFM_API_BASE = "https://ws.audioscrobbler.com/2.0/";
+// Sonosphere speaks the Last.fm 2.0 API; public reads need no key (Last.fm keys went Pro-only Dec 2026).
+export const LASTFM_API_BASE = "https://sonosphere.fm/2.0/";
 
 export interface Track {
 	name: string;
@@ -77,16 +78,14 @@ export async function getTopArtists(
 	limit: number = 5,
 	period: string = "3month",
 ): Promise<TopArtist[]> {
-	const apiKey = import.meta.env.PUBLIC_LASTFM_API_KEY;
 	const username = import.meta.env.PUBLIC_LASTFM_USERNAME;
 
-	if (!apiKey || !username) return [];
+	if (!username) return [];
 
 	try {
 		const params = new URLSearchParams({
 			method: "user.gettopartists",
 			user: username,
-			api_key: apiKey,
 			format: "json",
 			limit: limit.toString(),
 			period: period,
@@ -105,16 +104,14 @@ export async function getTopAlbums(
 	limit: number = 5,
 	period: string = "3month",
 ): Promise<TopAlbum[]> {
-	const apiKey = import.meta.env.PUBLIC_LASTFM_API_KEY;
 	const username = import.meta.env.PUBLIC_LASTFM_USERNAME;
 
-	if (!apiKey || !username) return [];
+	if (!username) return [];
 
 	try {
 		const params = new URLSearchParams({
 			method: "user.gettopalbums",
 			user: username,
-			api_key: apiKey,
 			format: "json",
 			limit: limit.toString(),
 			period: period,
@@ -133,16 +130,14 @@ export async function getTopTracks(
 	limit: number = 5,
 	period: string = "3month",
 ): Promise<TopTrack[]> {
-	const apiKey = import.meta.env.PUBLIC_LASTFM_API_KEY;
 	const username = import.meta.env.PUBLIC_LASTFM_USERNAME;
 
-	if (!apiKey || !username) return [];
+	if (!username) return [];
 
 	try {
 		const params = new URLSearchParams({
 			method: "user.gettoptracks",
 			user: username,
-			api_key: apiKey,
 			format: "json",
 			limit: limit.toString(),
 			period: period,
@@ -158,11 +153,10 @@ export async function getTopTracks(
 }
 
 export async function getRecentTracks(limit: number = 10): Promise<Track[]> {
-	const apiKey = import.meta.env.PUBLIC_LASTFM_API_KEY;
 	const username = import.meta.env.PUBLIC_LASTFM_USERNAME;
 
-	if (!apiKey || !username) {
-		console.error("Last.fm API key or username not configured");
+	if (!username) {
+		console.error("PUBLIC_LASTFM_USERNAME not configured");
 		return [];
 	}
 
@@ -170,7 +164,6 @@ export async function getRecentTracks(limit: number = 10): Promise<Track[]> {
 		const params = new URLSearchParams({
 			method: "user.getrecenttracks",
 			user: username,
-			api_key: apiKey,
 			format: "json",
 			limit: limit.toString(),
 		});

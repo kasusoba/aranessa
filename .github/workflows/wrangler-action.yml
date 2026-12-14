@@ -45,7 +45,6 @@ jobs:
       - name: Build project
         run: pnpm build
         env:
-          PUBLIC_LASTFM_API_KEY: ${{ secrets.PUBLIC_LASTFM_API_KEY }}
           PUBLIC_LASTFM_USERNAME: ${{ vars.PUBLIC_LASTFM_USERNAME }}
           ANILIST_USERNAME: ${{ vars.ANILIST_USERNAME }}
           PUBLIC_TRAKT_CLIENT_ID: ${{ secrets.TRAKT_CLIENT_ID }}
